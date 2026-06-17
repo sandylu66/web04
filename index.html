@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手作甜點的幸福配方 - 甜點達人課程</title>
+  <style>
+    /* ==========================================
+       GLOBAL STYLES & VARIABLES
+       ========================================== */
+    :root {
+      --color-bg: #fffbf7;        /* 溫暖柔和的米白底色 */
+      --color-primary: #e8a7a1;   /* 可愛療癒的草莓粉 */
+      --color-secondary: #f4d3cd; /* 輕柔的戚風粉 */
+      --color-accent: #87bbb4;    /* 抹茶/湖水綠點綴色 */
+      --color-text: #5c4a44;      /* 濃郁的可可褐文字 */
+      --color-white: #ffffff;
+      --font-base: 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;y
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* 雖然 JS 有處理平滑捲動，但保留作為基礎支援 */
+    }
+
+    body {
+      font-family: var(--font-base);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+      color: var(--color-text);
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 4px;
+      background-color: var(--color-primary);
+      border-radius: 2px;
+      margin: 12px auto 0;
+    }
+
+    /* CSS:NAVBAR-START */
+    .navbar {
+      background-color: rgba(255, 251, 247, 0.95);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(92, 74, 68, 0.05);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: var(--color-primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .nav-toggle-bar {
+      width: 25px;
+      height: 3px;
+      background-color: var(--color-text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    /* CSS:NAVBAR-END */
+
+    /* CSS:HERO-START */
+    .hero-section {
+      padding: 160px 0 100px;
+      background: linear-gradient(180deg, var(--color-secondary) 0%, var(--color-bg) 100%);
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 2.8rem;
+      color: var(--color-text);
+      margin-bottom: 20px;
+      font-weight: bold;
+      line-height: 1.3;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      color: #7a665e;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: var(--white);
+      padding: 15px 35px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(232, 167, 161, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(232, 167, 161, 0.6);
+      background-color: #df948d;
+    }
+    /* CSS:HERO-END */
+
+    /* CSS:ABOUT-START */
+    .about-section {
+      padding: 80px 0;
+    }
+
+    .about-grid {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .about-img-box {
+      flex: 1;
+      background-color: var(--color-secondary);
+      border-radius: 30px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 300px;
+    }
+
+    /* 以純 CSS 繪製一個可愛裝飾的示意圖案代替外部圖片 */
+    .about-placeholder-art {
+      width: 150px;
+      height: 150px;
+      background-color: var(--color-white);
+      border-radius: 50px;
+      position: relative;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+    .about-placeholder-art::before {
+      content: 'Chef';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--color-primary);
+      font-weight: bold;
+    }
+
+    .about-content {
+      flex: 1.2;
+    }
+
+    .about-story {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-left: 20px;
+      border-left: 4px solid var(--color-accent);
+    }
+
+    .about-philosophy {
+      font-size: 1rem;
+      background-color: var(--color-white);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(92, 74, 68, 0.03);
+    }
+    /* CSS:ABOUT-END */
+
+    /* CSS:SKILLS-START */
+    .skills-section {
+      padding: 80px 0;
+      background-color: rgba(244, 211, 205, 0.2);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .skill-card {
+      background-color: var(--color-white);
+      border-radius: 20px;
+      padding: 35px 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 2px solid transparent;
+    }
+
+    /* 規格需求：滑鼠游標懸停（Hover）時的微互動效果 */
+    .skill-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(92, 74, 68, 0.1);
+      border-color: var(--color-secondary);
+    }
+
+    .skill-icon {
+      width: 50px;
+      height: 50px;
+      background-color: var(--color-secondary);
+      border-radius: 15px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--color-text);
+      font-weight: bold;
+    }
+
+    .skill-name {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: var(--color-text);
+    }
+
+    .skill-desc {
+      font-size: 0.95rem;
+      color: #7a665e;
+    }
+    /* CSS:SKILLS-END */
+
+    /* CSS:PROJECTS-START */
+    .projects-section {
+      padding: 80px 0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background-color: var(--color-white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .project-card:hover {
+      transform: scale(1.02);
+    }
+
+    .project-img-placeholder {
+      width: 100%;
+      height: 220px;
+      background-color: var(--color-accent);
+      opacity: 0.7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--color-white);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .project-card:nth-child(2) .project-img-placeholder {
+      background-color: var(--color-primary);
+    }
+
+    .project-card:nth-child(3) .project-img-placeholder {
+      background-color: var(--color-secondary);
+      color: var(--color-text);
+    }
+
+    .project-info {
+      padding: 25px;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--color-text);
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: #7a665e;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* CSS:PROJECTS-END */
+
+    /* CSS:CONTACT-START */
+    .contact-section {
+      padding: 80px 0 120px;
+      background-color: rgba(135, 187, 180, 0.1);
+    }
+
+    .contact-grid {
+      display: flex;
+      gap: 50px;
+    }
+
+    .contact-info-panel {
+      flex: 1;
+    }
+
+    .contact-info-title {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-list {
+      list-style: none;
+    }
+
+    .contact-item {
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .contact-item-label {
+      font-weight: bold;
+      color: var(--color-accent);
+      margin-right: 8px;
+    }
+
+    .contact-form-panel {
+      flex: 1.5;
+      background-color: var(--color-white);
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(92, 74, 68, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      font-family: var(--font-base);
+      font-size: 1rem;
+      color: var(--color-text);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--color-primary);
+    }
+
+    /* 規格需求：可愛的表單即時驗證紅字提示 */
+    .form-error {
+      color: #d9534f;
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      background-color: var(--color-accent);
+      color: var(--color-white);
+      border: none;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-top: 10px;
+    }
+
+    .form-submit-btn:hover {
+      background-color: #6da29b;
+    }
+    /* CSS:CONTACT-END */
+
+    /* CSS:MODAL-START */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(92, 74, 68, 0.6);
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      padding: 20px;
+    }
+
+    .modal-overlay.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-wrapper {
+      background-color: var(--color-white);
+      max-width: 600px;
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      transform: translateY(30px);
+      transition: transform 0.3s;
+      position: relative;
+    }
+
+    .modal-overlay.is-active .modal-wrapper {
+      transform: translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background-color: rgba(255,255,255,0.8);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--color-text);
+      z-index: 10;
+    }
+
+    .modal-hero-img {
+      height: 200px;
+      background-color: var(--color-secondary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .modal-body {
+      padding: 30px;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--color-text);
+    }
+
+    .modal-content-text {
+      font-size: 1rem;
+      color: #7a665e;
+    }
+    /* CSS:MODAL-END */
+
+    /* CSS:UTILITIES-START */
+    /* 右下角回到頂部懸浮按鈕 */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background-color: var(--color-primary);
+      color: var(--color-white);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 999;
+      font-weight: bold;
+      border: none;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+    }
+    /* CSS:UTILITIES-END */
+
+    /* ==========================================
+       MEDIA QUERIES (RESPONSIVE)
+       ========================================== */
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-menu {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg);
+        flex-direction: column;
+        gap: 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+
+      /* 手機版選單打開狀態 */
+      .nav-menu.is-open {
+        max-height: 300px;
+      }
+
+      .nav-item {
+        width: 100%;
+        text-align: center;
+      }
+
+      .nav-link {
+        display: block;
+        padding: 15px 0;
+        border-top: 1px solid rgba(92, 74, 68, 0.05);
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .about-grid, .contact-grid {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .about-img-box {
+        width: 100%;
+      }
+
+      .contact-form-panel {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">甜點達人烘焙課</a>
+      <button class="nav-toggle" aria-label="切換選單">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="#" class="nav-link nav-home-link">首頁</a></li>
+        <li class="nav-item"><a href=".about-section" class="nav-link">關於理念</a></li>
+        <li class="nav-item"><a href=".skills-section" class="nav-link">核心技能</a></li>
+        <li class="nav-item"><a href=".projects-section" class="nav-link">精彩作品</a></li>
+        <li class="nav-item"><a href=".contact-section" class="nav-link">立即報名</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">手作甜點的幸福配方：<br>從零開始的烘焙生活</h1>
+      <p class="hero-subtitle">不需專業烤箱，用溫度與指尖，烤出讓人微笑的蓬鬆戚風與法式塔派。</p>
+      <button class="cta-btn">開啟我的烘焙第一課 ➜</button>
+    </div>
+  </header>
+  <section class="about-section">
+    <div class="container">
+      <h2 class="section-title">關於理念</h2>
+      <div class="about-grid">
+        <div class="about-img-box">
+          <div class="about-placeholder-art"></div>
+        </div>
+        <div class="about-content">
+          <p class="about-story">「甜點，是日常裡最溫柔的慰藉。」從一位普通上班族，到在廚房裡找到熱情的獨立烘焙師。創辦甜點工作室 5 年來，研發出無數款兼具健康與美味的減糖配方。</p>
+          <div class="about-philosophy">
+            <strong>我們的核心精神：</strong><br>
+            烘焙不是精準的科學公式，而是指尖與食材的親密對話。用最純粹的食材，為生活烤出一份不完美的完美。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="skills-section">
+    <div class="container">
+      <h2 class="section-title">核心技能</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-icon">01</div>
+          <h3 class="skill-name">蓬鬆伯爵茶戚風</h3>
+          <p class="skill-desc">掌握打發蛋白的黃金質地，烤出如雲朵般綿密、不塌陷的完美蛋糕體。</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">02</div>
+          <h3 class="skill-name">法式四季水果塔</h3>
+          <p class="skill-desc">從酥脆塔皮的捏製、濃郁卡士達醬的煮法，到優雅的水果裝飾擺盤。</p>
+        </div>
+        <div class="skill-card">
+          <div class="skill-icon">03</div>
+          <h3 class="skill-name">焦香榛果費南雪</h3>
+          <p class="skill-desc">學習奶油焦化（Noisette）的關鍵溫度，製作出邊緣微脆、內部濕潤的經典法式常溫點心。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="projects-section">
+    <div class="container">
+      <h2 class="section-title">精彩作品展示</h2>
+      <div class="projects-grid">
+        <div class="project-card" data-index="0">
+          <div class="project-img-placeholder">蕾絲鮮奶油戚風</div>
+          <div class="project-info">
+            <h3 class="project-title">蕾絲鮮奶油戚風</h3>
+            <p class="project-desc">將課堂所學的伯爵茶戚風抹上雙色鮮奶油，點綴小雛菊與手擠蕾絲花邊，打造日系雜貨風的生誕蛋糕。</p>
+          </div>
+        </div>
+        <div class="project-card" data-index="1">
+          <div class="project-img-placeholder">盛夏芒果卡士達塔</div>
+          <div class="project-info">
+            <h3 class="project-title">盛夏芒果卡士達塔</h3>
+            <p class="project-desc">完美揉合酥脆法式塔皮與香草籽卡士達醬，將愛文芒果切片堆疊成優雅玫瑰花造型，視覺滿分的盛宴主角。</p>
+          </div>
+        </div>
+        <div class="project-card" data-index="2">
+          <div class="project-img-placeholder">金黃費南雪雙色禮盒</div>
+          <div class="project-info">
+            <h3 class="project-title">金黃費南雪雙色禮盒</h3>
+            <p class="project-desc">經典原味與濃抹茶費南雪交織，搭配焦香奶油的微脆外皮，用緞帶與牛皮紙盒包裝，親手傳遞最溫暖的職人手作心意。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact-section">
+    <div class="container">
+      <h2 class="section-title">預約報名課程</h2>
+      <div class="contact-grid">
+        
+        <div class="contact-info-panel">
+          <h3 class="contact-info-title">聯絡資訊</h3>
+          <ul class="contact-list">
+            <li class="contact-item"><span class="contact-item-label">Email:</span>hello@bakingstudio.com</li>
+            <li class="contact-item"><span class="contact-item-label">Instagram:</span>@sweet_studio_daily</li>
+            <li class="contact-item"><span class="contact-item-label">教室地點:</span>台中市（採預約制教室）</li>
+          </ul>
+        </div>
+
+        <div class="contact-form-panel">
+          <form class="booking-form" novalidate>
+            <div class="form-group">
+              <label class="form-label">姓名</label>
+              <input type="text" class="form-input form-field-name" placeholder="請輸入您的真實姓名">
+              <div class="form-error error-name">請填寫您的姓名</div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label">電子信箱</label>
+              <input type="email" class="form-input form-field-email" placeholder="example@email.com">
+              <div class="form-error error-email">請輸入正確的電子信箱格式</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">聯絡電話</label>
+              <input type="tel" class="form-input form-field-phone" placeholder="0912345678">
+              <div class="form-error error-phone">請填寫聯絡電話</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">烘焙經驗</label>
+              <select class="form-select form-field-exp">
+                <option value="">請選擇您的烘焙經驗</option>
+                <option value="beginner">完全新手</option>
+                <option value="basic">有一點基礎</option>
+              </select>
+              <div class="form-error error-exp">請選擇您的烘焙經驗</div>
+            </div>
+
+            <button type="submit" class="form-submit-btn">送出預約申請</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <div class="modal-overlay">
+    <div class="modal-wrapper">
+      <button class="modal-close-btn" aria-label="關閉彈窗">&times;</button>
+      <div class="modal-hero-img">作品細節</div>
+      <div class="modal-body">
+        <h3 class="modal-title">作品標題</h3>
+        <p class="modal-content-text">詳細描述文字</p>
+      </div>
+    </div>
+  </div>
+  <button class="back-to-top" aria-label="回到頂部">▲</button>
+  <script>
+    /* JS:GLOBAL-START */
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // 靜態資料：用於 Projects 點擊燈箱彈窗時的詳細說明對應
+      const projectsData = [
+        {
+          title: '蕾絲鮮奶油戚風',
+          fullDesc: '將課堂所學的伯爵茶戚風抹上雙色鮮奶油，點綴小雛菊與手擠蕾絲花邊，打造日系雜貨風的生誕蛋糕。詳細課堂將傳授完美的鮮奶油打發溫度與不流體抹面技巧。'
+        },
+        {
+          title: '盛夏芒果卡士達塔',
+          fullDesc: '完美揉合酥脆法式塔皮與香草籽卡士達醬，將愛文芒果切片堆疊成優雅玫瑰花造型。課程包含盲烤（Baking Blind）抗回潮的職人核心心法。'
+        },
+        {
+          title: '金黃費南雪雙色禮盒',
+          fullDesc: '經典原味與濃抹茶費南雪交織，搭配焦香奶油的微脆外皮，用緞帶與牛皮紙盒包裝。教導精準焦化奶油（榛果奶油）的過濾技巧，鎖住最純粹的堅果香氣。'
+        }
+      ];
+      /* JS:GLOBAL-END */
+
+      /* JS:NAVBAR-START */
+      // 手機版導覽列開合選單 (Hamburger Menu)
+      const navToggle = document.querySelector('.nav-toggle');
+      const navMenu = document.querySelector('.nav-menu');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      navToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('is-open');
+      });
+
+      // 點擊導覽連結後自動收起選單
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          navMenu.classList.remove('is-open');
+          
+          const targetSelector = link.getAttribute('href');
+          if (targetSelector === '#') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const targetElement = document.querySelector(targetSelector);
+            if (targetElement) {
+              const navHeight = 70;
+              const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+              window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+            }
+          }
+        });
+      });
+      /* JS:NAVBAR-END */
+
+      /* JS:HERO-START */
+      // CTA 按鈕平滑捲動到報名表單區
+      const ctaBtn = document.querySelector('.cta-btn');
+      ctaBtn.addEventListener('click', () => {
+        const contactSection = document.querySelector('.contact-section');
+        const navHeight = 70;
+        const targetPosition = contactSection.getBoundingClientRect().top + window.pageYOffset - navHeight;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      });
+      /* JS:HERO-END */
+
+      /* JS:PROJECTS-START */
+      // 點擊作品卡片彈出燈箱 (Modal)
+      const projectCards = document.querySelectorAll('.project-card');
+      const modalOverlay = document.querySelector('.modal-overlay');
+      const modalCloseBtn = document.querySelector('.modal-close-btn');
+      const modalTitle = document.querySelector('.modal-title');
+      const modalContentText = document.querySelector('.modal-content-text');
+      const modalHeroImg = document.querySelector('.modal-hero-img');
+
+      projectCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const index = card.getAttribute('data-index');
+          const data = projectsData[index];
+          
+          if (data) {
+            modalTitle.textContent = data.title;
+            modalContentText.textContent = data.fullDesc;
+            modalHeroImg.textContent = data.title;
+            modalOverlay.classList.add('is-active');
+          }
+        });
+      });
+
+      // 關閉燈箱
+      modalCloseBtn.addEventListener('click', () => {
+        modalOverlay.classList.remove('is-active');
+      });
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          modalOverlay.classList.remove('is-active');
+        }
+      });
+      /* JS:PROJECTS-END */
+
+      /* JS:CONTACT-START */
+      // 表單基本即時與送出驗證
+      const bookingForm = document.querySelector('.booking-form');
+      const fieldName = document.querySelector('.form-field-name');
+      const fieldEmail = document.querySelector('.form-field-email');
+      const fieldPhone = document.querySelector('.form-field-phone');
+      const fieldExp = document.querySelector('.form-field-exp');
+
+      const errorName = document.querySelector('.error-name');
+      const errorEmail = document.querySelector('.error-email');
+      const errorPhone = document.querySelector('.error-phone');
+      const errorExp = document.querySelector('.error-exp');
+
+      // 驗證 Email 格式
+      const isValidEmail = (email) => {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+      };
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let isFormValid = true;
+
+        // 姓名驗證
+        if (fieldName.value.trim() === '') {
+          errorName.style.display = 'block';
+          isFormValid = false;
+        } else {
+          errorName.style.display = 'none';
+        }
+
+        // Email 驗證
+        if (!isValidEmail(fieldEmail.value.trim())) {
+          errorEmail.style.display = 'block';
+          isFormValid = false;
+        } else {
+          errorEmail.style.display = 'none';
+        }
+
+        // 電話驗證
+        if (fieldPhone.value.trim() === '') {
+          errorPhone.style.display = 'block';
+          isFormValid = false;
+        } else {
+          errorPhone.style.display = 'none';
+        }
+
+        // 經驗選單驗證
+        if (fieldExp.value === '') {
+          errorExp.style.display = 'block';
+          isFormValid = false;
+        } else {
+          errorExp.style.display = 'none';
+        }
+
+        // 通過驗證後的處置
+        if (isFormValid) {
+          alert('預約成功！我們將會盡快與您聯絡。');
+          bookingForm.reset();
+        }
+      });
+      /* JS:CONTACT-END */
+
+      /* JS:UTILITIES-START */
+      // 右下角「回到頂部」按鈕邏輯
+      const backToTopBtn = document.querySelector('.back-to-top');
+
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 400) {
+          backToTopBtn.classList.add('is-visible');
+        } else {
+          backToTopBtn.classList.remove('is-visible');
+        }
+      });
+
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      /* JS:UTILITIES-END */
+      
+    });
+  </script>
+</body>
+</html>
